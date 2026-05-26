@@ -1545,12 +1545,282 @@
       "timestamp": "2026-05-26T17:13:07.6194545Z",
       "zScore": -1.3854518553984099,
       "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "TEMP",
+      "value": 22,
+      "unit": "\u00B0C",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:13:11.6955889Z",
+      "zScore": -0.4259072599943821,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "HUM",
+      "value": 50.12,
+      "unit": "%",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:13:15.7861782Z",
+      "zScore": -1.904200645909391,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "PM25",
+      "value": 16.99,
+      "unit": "\u00B5g/m\u00B3",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:13:19.8742464Z",
+      "zScore": -0.6085867699223658,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "NO2",
+      "value": 34.55,
+      "unit": "\u00B5g/m\u00B3",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:13:23.9791344Z",
+      "zScore": -1.2195673211782205,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "ACOUSTIC",
+      "value": 52.56,
+      "unit": "dB",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:13:28.0956099Z",
+      "zScore": 0.49982327460287707,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "TEMP",
+      "value": 20.78,
+      "unit": "\u00B0C",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:13:32.1979827Z",
+      "zScore": -1.8698950078468481,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "HUM",
+      "value": 56.16,
+      "unit": "%",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:13:36.3119362Z",
+      "zScore": 0.2902953539769573,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "PM25",
+      "value": 21.04,
+      "unit": "\u00B5g/m\u00B3",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:13:40.4101114Z",
+      "zScore": 1.1306828070184975,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "NO2",
+      "value": 41.02,
+      "unit": "\u00B5g/m\u00B3",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:13:44.5080487Z",
+      "zScore": 0.18089420868795897,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "ACOUSTIC",
+      "value": 49.09,
+      "unit": "dB",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:13:48.613854Z",
+      "zScore": -0.9423925444587148,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "TEMP",
+      "value": 23.06,
+      "unit": "\u00B0C",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:13:52.7230805Z",
+      "zScore": 0.8679664197793502,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "HUM",
+      "value": 52.59,
+      "unit": "%",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:13:56.8189271Z",
+      "zScore": -0.9548267652943785,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "PM25",
+      "value": 17.68,
+      "unit": "\u00B5g/m\u00B3",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:14:00.904055Z",
+      "zScore": -0.3338660005582062,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "NO2",
+      "value": 35.35,
+      "unit": "\u00B5g/m\u00B3",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:14:05.0125098Z",
+      "zScore": -1.0271927982519702,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "ACOUSTIC",
+      "value": 48.71,
+      "unit": "dB",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:14:09.1279017Z",
+      "zScore": -1.0737552921661995,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "TEMP",
+      "value": 22.46,
+      "unit": "\u00B0C",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:14:13.2354182Z",
+      "zScore": 0.15371391394904685,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "HUM",
+      "value": 59.95,
+      "unit": "%",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:14:17.3379497Z",
+      "zScore": 1.6325013364760395,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "PM25",
+      "value": 19.16,
+      "unit": "\u00B5g/m\u00B3",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:14:21.4204556Z",
+      "zScore": 0.3083743499430464,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "NO2",
+      "value": 33.99,
+      "unit": "\u00B5g/m\u00B3",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:14:25.5149097Z",
+      "zScore": -1.2864924821732298,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "ACOUSTIC",
+      "value": 53.35,
+      "unit": "dB",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:14:29.6125637Z",
+      "zScore": 0.8751391740972342,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "TEMP",
+      "value": 23.14,
+      "unit": "\u00B0C",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:14:33.7101397Z",
+      "zScore": 0.9474517656503435,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "HUM",
+      "value": 51.95,
+      "unit": "%",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:14:37.8084646Z",
+      "zScore": -1.1715485604731697,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "PM25",
+      "value": 19.59,
+      "unit": "\u00B5g/m\u00B3",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:14:41.8809224Z",
+      "zScore": 0.49108717258504203,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "NO2",
+      "value": 42.75,
+      "unit": "\u00B5g/m\u00B3",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:14:45.9946629Z",
+      "zScore": 0.6056665295089717,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "ACOUSTIC",
+      "value": 48.79,
+      "unit": "dB",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:14:50.0765695Z",
+      "zScore": -1.0362427856438317,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "TEMP",
+      "value": 22.68,
+      "unit": "\u00B0C",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:14:54.1854112Z",
+      "zScore": 0.38407426389689586,
+      "isOutlier": false
+    },
+    {
+      "sensorId": "SENSOR_ZONA1_320",
+      "type": "HUM",
+      "value": 58.99,
+      "unit": "%",
+      "quality": "GOOD",
+      "timestamp": "2026-05-26T17:14:58.2833265Z",
+      "zScore": 1.2522329106473438,
+      "isOutlier": false
     }
   ],
-  "recordCount": 154,
+  "recordCount": 181,
   "metadata": {
     "created": "2026-05-26T17:00:03.6040865Z",
-    "lastModified": "2026-05-26T17:13:07.6201141Z",
+    "lastModified": "2026-05-26T17:14:58.2843735Z",
     "version": "1.0"
   }
 }

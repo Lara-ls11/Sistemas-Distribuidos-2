@@ -28,7 +28,9 @@ namespace Gateway.Services
         {
             try
             {
-                string message = $"RAW_DATA|{sensorId}|{type}|{value}|{unit}|{timestamp:O}";
+                // Forçar InvariantCulture para o valor (evita vírgula decimal em PT)
+                string valStr = value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                string message = $"RAW_DATA|{sensorId}|{type}|{valStr}|{unit}|{timestamp:O}";
                 return SendToServer(message);
             }
             catch (Exception ex)

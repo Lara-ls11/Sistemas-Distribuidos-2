@@ -48,6 +48,17 @@ using var rpcAnalysis = new RpcAnalysisClient(analysisHost, analysisPort);
 var webServer = new WebServer(db, dbLock, rpcAnalysis, 8080);
 webServer.Start();
 
+// Abrir o dashboard no browser automaticamente
+try
+{
+    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+    {
+        FileName        = "http://localhost:8080",
+        UseShellExecute = true   // usa o browser padrão do sistema
+    });
+}
+catch { /* ignora se não conseguir abrir */ }
+
 // ── Iniciar listener TCP (compatibilidade com Gateways) ───────────────────────
 var tcpListener = new TcpListener(IPAddress.Any, tcpPort);
 tcpListener.Start();

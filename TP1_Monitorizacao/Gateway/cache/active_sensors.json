@@ -1,6 +1,6 @@
 {
   "gatewayId": "GW001",
-  "lastUpdated": "2026-05-26T17:13:07.6234349Z",
+  "lastUpdated": "2026-05-26T17:15:51.5452346Z",
   "activeSensors": [
     {
       "sensorId": "SENSOR_ZONA1_356",
@@ -18,10 +18,10 @@
       "ipAddress": "rabbitmq",
       "port": 0,
       "capabilities": [],
-      "lastDataTime": "2026-05-26T17:13:07.6234328Z",
+      "lastDataTime": null,
       "connected": true,
-      "connectionTime": "2026-05-26T17:13:07.6163665Z",
-      "dataCount": 1,
+      "connectionTime": "2026-05-26T17:15:51.5452284Z",
+      "dataCount": 0,
       "errorCount": 0
     },
     {
