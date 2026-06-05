@@ -1,0 +1,2 @@
+obj\Debug\net10.0\Protos/Analysis.cs \
+obj\Debug\net10.0\Protos/AnalysisGrpc.cs: Protos/analysis.proto

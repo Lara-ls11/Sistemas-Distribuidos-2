@@ -1,0 +1,12 @@
+C:\TP2_run\Gateway\Gateway.exe
+C:\TP2_run\Gateway\Gateway.dll
+C:\TP2_run\Gateway\Gateway.runtimeconfig.json
+C:\TP2_run\Gateway\Gateway.pdb
+C:\TP2_run\Gateway\Google.Protobuf.dll
+C:\TP2_run\Gateway\Grpc.Core.Api.dll
+C:\TP2_run\Gateway\Grpc.Net.Client.dll
+C:\TP2_run\Gateway\Grpc.Net.Common.dll
+C:\TP2_run\Gateway\Microsoft.Extensions.Logging.Abstractions.dll
+C:\TP2_run\Gateway\RabbitMQ.Client.dll
+C:\TP2_run\Gateway\System.Threading.RateLimiting.dll
+C:\TP2_run\Gateway\Gateway.deps.json

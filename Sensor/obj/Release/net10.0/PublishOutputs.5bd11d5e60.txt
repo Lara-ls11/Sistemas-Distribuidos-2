@@ -1,0 +1,7 @@
+C:\TP2_run\Sensor\Sensor.exe
+C:\TP2_run\Sensor\Sensor.dll
+C:\TP2_run\Sensor\Sensor.deps.json
+C:\TP2_run\Sensor\Sensor.runtimeconfig.json
+C:\TP2_run\Sensor\Sensor.pdb
+C:\TP2_run\Sensor\RabbitMQ.Client.dll
+C:\TP2_run\Sensor\System.Threading.RateLimiting.dll

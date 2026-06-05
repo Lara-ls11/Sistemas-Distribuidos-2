@@ -1,0 +1,2 @@
+obj\Release\net10.0\Protos/Preprocessing.cs \
+obj\Release\net10.0\Protos/PreprocessingGrpc.cs: Protos/preprocessing.proto

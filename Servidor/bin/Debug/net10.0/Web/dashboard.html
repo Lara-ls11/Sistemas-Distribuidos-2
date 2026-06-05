@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UrbanSense – Monitor Ambiental</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg:       #f1f5f9;
+    --sidebar:  #1e293b;
+    --surface:  #ffffff;
+    --border:   #e2e8f0;
+    --accent:   #2563eb;
+    --accent2:  #1d4ed8;
+    --text:     #0f172a;
+    --muted:    #64748b;
+    --good:     #16a34a;
+    --fair:     #d97706;
+    --poor:     #dc2626;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--accent);
+    padding: 0 20px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { font-size: 1.3rem; }
+  .logo-text h1 { font-size: 1rem; font-weight: 700; color: #fff; }
+  .logo-text span { font-size: 0.7rem; color: #bfdbfe; }
+  .header-right { display: flex; align-items: center; gap: 14px; }
+  .live { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; color: #bfdbfe; }
+  #dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+  #last-update { font-size: 0.72rem; color: #93c5fd; }
+
+  /* ── BODY LAYOUT: sidebar + main ── */
+  .body-wrap { display: flex; flex: 1; overflow: hidden; }
+
+  /* ── SIDEBAR ── */
+  aside {
+    width: 220px;
+    background: var(--sidebar);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    overflow-y: auto;
+    padding: 14px 12px;
+    gap: 16px;
+  }
+
+  .side-section-title {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #64748b;
+    margin-bottom: 8px;
+  }
+
+  /* KPIs na sidebar */
+  .kpi-group { display: flex; flex-direction: column; gap: 8px; }
+  .kpi-card {
+    background: #0f172a;
+    border-radius: 8px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--accent);
+  }
+  .kpi-val { font-size: 1.6rem; font-weight: 800; color: #60a5fa; line-height: 1; }
+  .kpi-lbl { font-size: 0.68rem; color: #94a3b8; margin-top: 3px; }
+
+  /* Lista de sensores na sidebar */
+  .sensor-list { display: flex; flex-direction: column; gap: 6px; }
+  .sensor-item {
+    background: #0f172a;
+    border-radius: 7px;
+    padding: 8px 10px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: border-color .15s;
+  }
+  .sensor-item:hover { border-color: var(--accent); }
+  .sensor-item.active { border-color: #60a5fa; background: #172554; }
+  .sensor-id { font-size: 0.8rem; font-weight: 600; color: #e2e8f0; }
+  .sensor-meta { font-size: 0.68rem; color: #64748b; margin-top: 2px; }
+  .sensor-zone { display: inline-block; background: #1e3a5f; color: #93c5fd; border-radius: 4px; padding: 1px 6px; font-size: 0.65rem; font-weight: 600; margin-top: 3px; }
+
+  /* ── MAIN AREA ── */
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  /* Linha 1: gráfico + controles */
+  .chart-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    flex-shrink: 0;
+  }
+  .chart-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .section-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+  .chart-controls { display: flex; gap: 8px; align-items: center; }
+  select { background: #f8fafc; border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 4px 8px; font-size: 0.8rem; }
+  .chart-wrap { height: 170px; position: relative; }
+
+  /* Linha 2: barra de ações RPC */
+  .actions-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .action-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .action-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .action-controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .ctrl-group { display: flex; flex-direction: column; gap: 2px; }
+  .ctrl-label { font-size: 0.65rem; color: var(--muted); font-weight: 600; }
+  input[type=text], input[type=number] {
+    background: #f8fafc; border: 1px solid var(--border); color: var(--text);
+    border-radius: 6px; padding: 4px 8px; font-size: 0.8rem;
+  }
+  .btn {
+    background: var(--accent); color: #fff; border: none;
+    border-radius: 6px; padding: 6px 12px; cursor: pointer;
+    font-size: 0.78rem; font-weight: 600; transition: background .15s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--accent2); }
+  .btn-amber { background: #d97706; }
+  .btn-amber:hover { background: #b45309; }
+  .result-box {
+    background: #f0f7ff; border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0; padding: 8px 10px;
+    font-size: 0.78rem; line-height: 1.6; margin-top: 8px; display: none;
+  }
+  .risk-LOW      { color: var(--good);  font-weight: 700; }
+  .risk-MODERATE { color: var(--fair);  font-weight: 700; }
+  .risk-HIGH     { color: #ea580c;      font-weight: 700; }
+  .risk-CRITICAL { color: var(--poor);  font-weight: 700; }
+  .rec-list { margin: 4px 0 0 14px; }
+  .rec-list li { margin-bottom: 2px; }
+
+  /* Linha 3: tabelas em tabs */
+  .tables-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .tab-bar {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    padding: 0 14px;
+    gap: 0;
+    flex-shrink: 0;
+  }
+  .tab-btn {
+    background: none; border: none; cursor: pointer;
+    padding: 9px 14px; font-size: 0.78rem; font-weight: 600;
+    color: var(--muted); border-bottom: 2px solid transparent;
+    margin-bottom: -1px; transition: color .15s, border-color .15s;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-content { display: none; overflow-y: auto; flex: 1; padding: 10px 14px; }
+  .tab-content.active { display: block; }
+  .info-count { font-size: 0.7rem; color: var(--muted); text-align: right; margin-top: 6px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+  thead th { text-align: left; padding: 6px 8px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); border-bottom: 2px solid var(--border); position: sticky; top: 0; background: #fff; }
+  td { padding: 6px 8px; border-bottom: 1px solid #f8fafc; }
+  tr:hover td { background: #f8faff; }
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 700; }
+  .tag-good  { background: #dcfce7; color: var(--good); }
+  .tag-fair  { background: #fef3c7; color: var(--fair); }
+  .tag-poor  { background: #fee2e2; color: var(--poor); }
+  .tag-blue  { background: #dbeafe; color: var(--accent2); }
+  .outlier-yes { color: var(--poor); font-weight: 600; }
+  .outlier-no  { color: #cbd5e1; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">&#127759;</div>
+    <div class="logo-text">
+      <h1>UrbanSense</h1>
+      <span>Monitor Ambiental Urbano</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="live"><span id="dot"></span> Em direto &bull; atualiza cada 5s</div>
+    <span id="last-update">--:--:--</span>
+  </div>
+</header>
+
+<!-- BODY -->
+<div class="body-wrap">
+
+  <!-- SIDEBAR -->
+  <aside>
+    <div>
+      <div class="side-section-title">Resumo</div>
+      <div class="kpi-group">
+        <div class="kpi-card">
+          <div class="kpi-val" id="cnt-sensors">--</div>
+          <div class="kpi-lbl">Sensores ativos</div>
+        </div>
+        <div class="kpi-card" style="border-left-color:#10b981">
+          <div class="kpi-val" id="cnt-readings" style="color:#34d399">--</div>
+          <div class="kpi-lbl">Leituras (2h)</div>
+        </div>
+        <div class="kpi-card" style="border-left-color:#a78bfa">
+          <div class="kpi-val" id="cnt-analyses" style="color:#c4b5fd">--</div>
+          <div class="kpi-lbl">Análises RPC</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="side-section-title">Sensores</div>
+      <div class="sensor-list" id="sensor-list"></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- Gráfico -->
+    <div class="chart-section">
+      <div class="chart-top">
+        <span class="section-title">Evolução Temporal</span>
+        <div class="chart-controls">
+          <select id="chart-sensor"><option value="">Todos os sensores</option></select>
+          <select id="chart-type">
+            <option value="TEMP">Temperatura</option>
+            <option value="HUM">Humidade</option>
+            <option value="PM25">PM2.5</option>
+            <option value="NO2">NO2</option>
+            <option value="ACOUSTIC">Acústico</option>
+          </select>
+        </div>
+      </div>
+      <div class="chart-wrap"><canvas id="chart-readings"></canvas></div>
+    </div>
+
+    <!-- Ações RPC -->
+    <div class="actions-bar">
+      <div class="action-card">
+        <div class="action-top">
+          <span class="section-title">&#128200; Análise Estatística via RPC</span>
+          <button class="btn" onclick="runAnalysis()">Analisar</button>
+        </div>
+        <div class="action-controls">
+          <div class="ctrl-group">
+            <span class="ctrl-label">Sensor</span>
+            <input id="an-sensor" type="text" value="*" style="width:90px" placeholder="* = todos">
+          </div>
+          <div class="ctrl-group">
+            <span class="ctrl-label">Parâmetro</span>
+            <select id="an-type">
+              <option value="*">Todos</option>
+              <option value="TEMP">Temperatura</option>
+              <option value="HUM">Humidade</option>
+              <option value="PM25">PM2.5</option>
+              <option value="NO2">NO2</option>
+              <option value="ACOUSTIC">Acústico</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <span class="ctrl-label">Horas</span>
+            <input id="an-hours" type="number" value="24" style="width:55px">
+          </div>
+        </div>
+        <div class="result-box" id="an-result"></div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-top">
+          <span class="section-title">&#9888;&#65039; Risco de Saúde via RPC</span>
+          <button class="btn btn-amber" onclick="runRisk()">Calcular</button>
+        </div>
+        <div class="action-controls">
+          <div class="ctrl-group">
+            <span class="ctrl-label">Zona</span>
+            <input id="risk-zone" type="text" value="zona1" style="width:100px">
+          </div>
+        </div>
+        <div class="result-box" id="risk-result"></div>
+      </div>
+    </div>
+
+    <!-- Tabelas em tabs -->
+    <div class="tables-section">
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab('readings', this)">Leituras Recentes</button>
+        <button class="tab-btn" onclick="switchTab('stats', this)">Estatísticas</button>
+        <button class="tab-btn" onclick="switchTab('analyses', this)">Histórico de Análises</button>
+      </div>
+
+      <div class="tab-content active" id="tab-readings">
+        <table>
+          <thead><tr><th>Hora</th><th>Sensor</th><th>Parâmetro</th><th>Valor</th><th>Unidade</th><th>Qualidade</th><th>Outlier</th><th>Fonte</th></tr></thead>
+          <tbody id="tbody-readings"></tbody>
+        </table>
+        <div class="info-count" id="readings-count"></div>
+      </div>
+
+      <div class="tab-content" id="tab-stats">
+        <table>
+          <thead><tr><th>Sensor</th><th>Parâmetro</th><th>Leituras</th><th>Média</th><th>Mín</th><th>Máx</th><th>Outliers</th><th>Última leitura</th></tr></thead>
+          <tbody id="tbody-stats"></tbody>
+        </table>
+      </div>
+
+      <div class="tab-content" id="tab-analyses">
+        <table>
+          <thead><tr><th>Data / Hora</th><th>Tipo</th><th>Sensor</th><th>Parâmetro</th><th>Zona</th><th>Resultado</th></tr></thead>
+          <tbody id="tbody-analyses"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+let chart = null;
+
+function initChart() {
+  const ctx = document.getElementById('chart-readings').getContext('2d');
+  chart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [{
+        label: 'Valor', data: [],
+        borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.07)',
+        borderWidth: 2, tension: 0.35, pointRadius: 2, fill: true
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#94a3b8', maxTicksLimit: 8, font: { size: 9 } }, grid: { color: '#f1f5f9' } },
+        y: { ticks: { color: '#94a3b8', font: { size: 9 } }, grid: { color: '#f1f5f9' } }
+      }
+    }
+  });
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+async function api(path, opts) {
+  try { return await (await fetch(path, opts)).json(); }
+  catch(e) { return null; }
+}
+
+async function refresh() {
+  const [sensors, stats, analyses] = await Promise.all([
+    api('/api/sensors'), api('/api/stats'), api('/api/analyses')
+  ]);
+  if (sensors)  updateSidebar(sensors);
+  if (stats)    updateStats(stats);
+  if (analyses) updateAnalyses(analyses);
+  await updateReadings();
+  await updateChart();
+  document.getElementById('last-update').textContent = new Date().toLocaleTimeString('pt-PT');
+}
+
+function updateSidebar(sensors) {
+  document.getElementById('cnt-sensors').textContent = sensors.length;
+
+  // Atualizar dropdown do gráfico
+  const sel = document.getElementById('chart-sensor');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">Todos os sensores</option>';
+  sensors.forEach(s => {
+    const o = document.createElement('option');
+    o.value = s.sensorId; o.textContent = s.sensorId;
+    if (s.sensorId === cur) o.selected = true;
+    sel.appendChild(o);
+  });
+
+  // Lista de sensores na sidebar
+  const list = document.getElementById('sensor-list');
+  list.innerHTML = sensors.map(s => `
+    <div class="sensor-item" onclick="selectSensor('${s.sensorId}')">
+      <div class="sensor-id">${s.sensorId}</div>
+      <div class="sensor-meta">${s.count} leituras</div>
+      <span class="sensor-zone">${s.zone}</span>
+    </div>`).join('');
+}
+
+function selectSensor(id) {
+  document.querySelectorAll('.sensor-item').forEach(el => el.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('chart-sensor').value = id;
+  document.getElementById('an-sensor').value = id;
+  updateChart();
+}
+
+async function updateReadings() {
+  const data = await api('/api/readings?hours=2');
+  if (!data) return;
+  document.getElementById('cnt-readings').textContent = data.length;
+  document.getElementById('tbody-readings').innerHTML = data.slice(0,60).map(r => `
+    <tr>
+      <td style="color:#94a3b8;font-size:0.72rem">${fmtDate(r.timestamp, true)}</td>
+      <td><b>${r.sensorId}</b></td>
+      <td>${r.type}</td>
+      <td><b>${r.value.toFixed(2)}</b></td>
+      <td style="color:#94a3b8">${r.unit}</td>
+      <td><span class="tag tag-${r.quality.toLowerCase()}">${r.quality}</span></td>
+      <td class="${r.isOutlier ? 'outlier-yes' : 'outlier-no'}">${r.isOutlier ? '⚠' : '—'}</td>
+      <td style="color:#cbd5e1;font-size:0.7rem">${r.source}</td>
+    </tr>`).join('');
+  document.getElementById('readings-count').textContent =
+    `${Math.min(60,data.length)} de ${data.length} leituras nas últimas 2h`;
+}
+
+async function updateChart() {
+  const sensor = document.getElementById('chart-sensor').value;
+  const type   = document.getElementById('chart-type').value;
+  let url = `/api/readings?hours=2&type=${encodeURIComponent(type)}`;
+  if (sensor) url += `&sensorId=${encodeURIComponent(sensor)}`;
+  let data = await api(url);
+  if ((!data || data.length === 0) && sensor) {
+    data = await api(`/api/readings?hours=2&sensorId=${encodeURIComponent(sensor)}`);
+  }
+  if (!data || !chart) return;
+  const sorted = data.slice().reverse();
+  chart.data.labels = sorted.map(r => fmtDate(r.timestamp, true));
+  chart.data.datasets[0].data = sorted.map(r => r.value);
+  chart.data.datasets[0].label = data[0]?.type || type;
+  chart.update('none');
+}
+
+function updateStats(stats) {
+  document.getElementById('tbody-stats').innerHTML = stats.map(s => `
+    <tr>
+      <td><b>${s.sensorId}</b></td>
+      <td>${s.type}</td>
+      <td>${s.count}</td>
+      <td>${s.avg.toFixed(2)}</td>
+      <td style="color:var(--good)">${s.min.toFixed(2)}</td>
+      <td style="color:var(--poor)">${s.max.toFixed(2)}</td>
+      <td style="color:${s.outliers>0?'var(--fair)':'#cbd5e1'}">${s.outliers}</td>
+      <td style="color:#94a3b8;font-size:0.72rem">${fmtDate(s.last)}</td>
+    </tr>`).join('');
+}
+
+function updateAnalyses(analyses) {
+  document.getElementById('cnt-analyses').textContent = analyses.length;
+  document.getElementById('tbody-analyses').innerHTML = analyses.map(a => {
+    let summary = '';
+    try {
+      const r = a.result;
+      if (a.analysisType === 'RISK')
+        summary = `<span class="risk-${r.riskLevel}">${r.riskLevel}</span> (${r.riskScore?.toFixed(1)})`;
+      else if (a.analysisType === 'STATS')
+        summary = `média=${r.local?.avg?.toFixed(2)}, n=${r.local?.count}`;
+    } catch(e) {}
+    return `<tr>
+      <td style="color:#94a3b8;font-size:0.72rem">${fmtDate(a.createdAt)}</td>
+      <td><span class="tag tag-blue">${a.analysisType}</span></td>
+      <td style="font-size:0.75rem">${a.sensorId}</td>
+      <td>${a.dataType}</td>
+      <td>${a.zone||'—'}</td>
+      <td>${summary}</td>
+    </tr>`;
+  }).join('');
+}
+
+async function runAnalysis() {
+  const box = document.getElementById('an-result');
+  box.style.display = 'block'; box.innerHTML = 'A processar…';
+  const r = await api('/api/analyze', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({
+      sensorId: document.getElementById('an-sensor').value || '*',
+      dataType:  document.getElementById('an-type').value  || '*',
+      hours: parseInt(document.getElementById('an-hours').value) || 24
+    })
+  });
+  if (!r || r.status === 'error') { box.innerHTML = '<b style="color:var(--poor)">Erro:</b> ' + (r?.message||'sem resposta'); return; }
+  box.innerHTML = `<b>N:</b> ${r.local?.count} &nbsp;|&nbsp; <b>Média:</b> ${r.local?.avg?.toFixed(2)} &nbsp;|&nbsp; <b>Mín:</b> ${r.local?.min?.toFixed(2)} &nbsp;|&nbsp; <b>Máx:</b> ${r.local?.max?.toFixed(2)}<br><b>Tendência:</b> ${r.rpc?.Trend||'N/D'} &nbsp;|&nbsp; <b>Estado:</b> ${r.rpc?.Status||'N/D'}`;
+  await refresh();
+}
+
+async function runRisk() {
+  const box = document.getElementById('risk-result');
+  box.style.display = 'block'; box.innerHTML = 'A calcular…';
+  const r = await api('/api/risk', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ zone: document.getElementById('risk-zone').value || 'zona1' })
+  });
+  if (!r || r.status === 'error') { box.innerHTML = '<b style="color:var(--poor)">Erro:</b> ' + (r?.message||'sem resposta'); return; }
+  box.innerHTML = `<b>Zona:</b> ${r.zone} &nbsp;|&nbsp; <b>Risco:</b> <span class="risk-${r.riskLevel}">${r.riskLevel}</span> &nbsp;|&nbsp; <b>Score:</b> ${r.riskScore?.toFixed(1)}/100<br><i>${r.summary}</i><ul class="rec-list">${(r.recommendations||[]).map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  await refresh();
+}
+
+function fmtDate(iso, short) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return short ? d.toLocaleTimeString('pt-PT') : d.toLocaleDateString('pt-PT') + ' ' + d.toLocaleTimeString('pt-PT');
+}
+
+initChart();
+refresh();
+setInterval(refresh, 5000);
+document.getElementById('chart-sensor').addEventListener('change', updateChart);
+document.getElementById('chart-type').addEventListener('change', updateChart);
+</script>
+</body>
+</html>

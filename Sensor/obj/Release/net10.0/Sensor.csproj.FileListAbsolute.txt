@@ -1,0 +1,17 @@
+C:\TP2_run\Sensor.exe
+C:\TP2_run\Sensor.deps.json
+C:\TP2_run\Sensor.runtimeconfig.json
+C:\TP2_run\Sensor.dll
+C:\TP2_run\Sensor.pdb
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Sensor\obj\Release\net10.0\Sensor.csproj.AssemblyReference.cache
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Sensor\obj\Release\net10.0\Sensor.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Sensor\obj\Release\net10.0\Sensor.AssemblyInfoInputs.cache
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Sensor\obj\Release\net10.0\Sensor.AssemblyInfo.cs
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Sensor\obj\Release\net10.0\Sensor.csproj.CoreCompileInputs.cache
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Sensor\obj\Release\net10.0\Sensor.sourcelink.json
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Sensor\obj\Release\net10.0\Sensor.csproj.Up2Date
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Sensor\obj\Release\net10.0\Sensor.dll
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Sensor\obj\Release\net10.0\refint\Sensor.dll
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Sensor\obj\Release\net10.0\Sensor.pdb
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Sensor\obj\Release\net10.0\Sensor.genruntimeconfig.cache
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Sensor\obj\Release\net10.0\ref\Sensor.dll

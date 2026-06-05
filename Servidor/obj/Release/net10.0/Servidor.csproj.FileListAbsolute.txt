@@ -1,0 +1,18 @@
+C:\TP2_run\Servidor.exe
+C:\TP2_run\Web\dashboard.html
+C:\TP2_run\Servidor.deps.json
+C:\TP2_run\Servidor.runtimeconfig.json
+C:\TP2_run\Servidor.dll
+C:\TP2_run\Servidor.pdb
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Servidor\obj\Release\net10.0\Servidor.csproj.AssemblyReference.cache
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Servidor\obj\Release\net10.0\Servidor.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Servidor\obj\Release\net10.0\Servidor.AssemblyInfoInputs.cache
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Servidor\obj\Release\net10.0\Servidor.AssemblyInfo.cs
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Servidor\obj\Release\net10.0\Servidor.csproj.CoreCompileInputs.cache
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Servidor\obj\Release\net10.0\Servidor.sourcelink.json
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Servidor\obj\Release\net10.0\Servidor.csproj.Up2Date
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Servidor\obj\Release\net10.0\Servidor.dll
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Servidor\obj\Release\net10.0\refint\Servidor.dll
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Servidor\obj\Release\net10.0\Servidor.pdb
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Servidor\obj\Release\net10.0\Servidor.genruntimeconfig.cache
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Servidor\obj\Release\net10.0\ref\Servidor.dll

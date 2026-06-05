@@ -1,0 +1,17 @@
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Gateway\obj\Release\net10.0\Gateway.csproj.AssemblyReference.cache
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Gateway\obj\Release\net10.0\Gateway.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Gateway\obj\Release\net10.0\Gateway.AssemblyInfoInputs.cache
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Gateway\obj\Release\net10.0\Gateway.AssemblyInfo.cs
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Gateway\obj\Release\net10.0\Gateway.csproj.CoreCompileInputs.cache
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Gateway\obj\Release\net10.0\Gateway.sourcelink.json
+C:\TP2_run\Gateway.exe
+C:\TP2_run\Gateway.deps.json
+C:\TP2_run\Gateway.runtimeconfig.json
+C:\TP2_run\Gateway.dll
+C:\TP2_run\Gateway.pdb
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Gateway\obj\Release\net10.0\Gateway.csproj.Up2Date
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Gateway\obj\Release\net10.0\Gateway.dll
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Gateway\obj\Release\net10.0\refint\Gateway.dll
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Gateway\obj\Release\net10.0\Gateway.pdb
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Gateway\obj\Release\net10.0\Gateway.genruntimeconfig.cache
+C:\Users\laral\OneDrive\Documentos\Sistemas Distribuídos\TP1\TP1_Monitorizacao\Gateway\obj\Release\net10.0\ref\Gateway.dll
